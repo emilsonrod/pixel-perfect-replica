@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ProductProvider } from "@/features/catalog/product-provider";
 import { PaymentProvider } from "@/features/payments/payment-provider";
 import { AuthProvider } from "@/features/auth/auth-provider";
+import { BotpressChat } from "@/features/chat/botpress-chat";
 import { SiteHeader } from "@/components/catalog/site-shell";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
@@ -134,6 +135,7 @@ function RootComponent() {
               <SiteHeader />
               <Outlet />
               <Toaster position="bottom-right" />
+              <BotpressChat />
             </PaymentProvider>
           </ProductProvider>
         </AuthProvider>
