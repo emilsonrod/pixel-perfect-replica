@@ -53,3 +53,12 @@ Limitaciones actuales:
 - Un cliente sin cuenta no puede saber si hay QR activo, así que el botón "Pagar con QR" se muestra siempre y el servidor responde si falta (decisión D3 pendiente).
 - Las fotos del seed siguen apuntando a `/__l5e/assets-v1/...`; súbelas a Storage cuando quieras independizarte de Lovable.
 - No hay límite de frecuencia para crear solicitudes de pago desde clientes anónimos.
+
+## Asistente Botpress
+
+El catálogo (`/`) y el detalle de producto (`/producto/...`) muestran la burbuja de chat de Botpress. No aparece en `/admin` ni en las páginas de pago.
+
+- **Configuración:** `VITE_BOTPRESS_CONFIG_URL` en `.env`, con la URL del JSON de configuración del Webchat. También acepta el enlace `shareable.html?configUrl=...`. Si está vacía, la aplicación funciona sin chat.
+- **Código:** `src/features/chat/botpress.ts` (carga del script `webchat/v5.0/inject.js`, validación de la URL y de la configuración) y `src/features/chat/botpress-chat.tsx` (decide en qué páginas se muestra). La regla que oculta la burbuja está al final de `src/styles.css`.
+- **Comportamiento:** el script se descarga la primera vez que el visitante abre una página del catálogo. Al pasar a admin o pago, la ventana se cierra y la burbuja se oculta.
+- **Datos:** la conversación la procesa y guarda Botpress, fuera de Supabase. Si el bot permite subir archivos, un comprobante enviado por el chat no aparecerá en la revisión de pagos.

@@ -1498,3 +1498,11 @@
     margin-bottom: 23px;
   }
 }
+
+/* Botpress Webchat: the bubble is offered only on public catalog pages
+   (src/features/chat). Its host elements live outside the Shadow DOM, so they can be hidden here. */
+html[data-chat="off"] #fab-root,
+html[data-chat="off"] #webchat-root,
+html[data-chat="off"] #message-preview-root {
+  display: none !important;
+}
